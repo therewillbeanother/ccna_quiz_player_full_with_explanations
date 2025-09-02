@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CCNA Quiz Player</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; margin:0; background:#0b0e13; color:#e9edf3; }
+    .wrap { max-width: 920px; margin: 40px auto; padding: 0 16px; }
+    h1 { font-size: 40px; margin: 0 0 8px; text-align:center; }
+    .bar { height: 10px; background:#222a36; border-radius:6px; overflow:hidden; margin:16px 0 32px; }
+    .bar > div { height:100%; width:0%; background:#4f8cff; transition: width .3s ease; }
+    .card { background:#131923; border:1px solid #1f2633; border-radius:16px; padding:24px; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+    .qtext { font-size: 20px; line-height: 1.5; margin-bottom: 16px; }
+    .exhibit { text-align:center; margin: 8px 0 18px; }
+    .exhibit img { max-width: 100%; height: auto; border-radius: 12px; border:1px solid #2a3242; cursor: zoom-in; }
+    .choices label { display:flex; gap:12px; align-items:flex-start; padding:14px 14px; margin:10px 0; border:1px solid #20283a; border-radius:12px; background:#0f1420; cursor:pointer; }
+    .choices input { flex: 0 0 auto; margin-top: 3px; }
+    .actions { display:flex; gap:12px; margin-top: 18px; }
+    button { background:#2d63ff; color:#fff; border:none; padding:12px 18px; border-radius:10px; font-weight:600; cursor:pointer;}
+    button.secondary { background:#2a3242; }
+    .result { margin-top:12px; font-weight:600; }
+    .muted { color:#9aa7bd; }
+    .hidden { display:none; }
+    .pill { display:inline-block; padding:6px 12px; background:#1a2130; border:1px solid #2a3242; border-radius:999px; font-size:12px; color:#cdd7e6; }
+    #lightbox { position:fixed; inset:0; background:rgba(0,0,0,.9); display:none; align-items:center; justify-content:center; z-index:1000; }
+    #lightbox img { max-width:95%; max-height:95%; border-radius:12px; border:1px solid #444; }
+  </style>
+</head>
+<body>
+  <div id="lightbox"><img id="lightboxImg" alt="Exhibit"/></div>
+  <div class="wrap">
+    <h1>CCNA Quiz Player</h1>
+    <div class="bar"><div id="barFill"></div></div>
+    <div class="muted" id="counter"></div>
+    <div class="card">
+      <div id="exhibit" class="exhibit hidden"></div>
+      <div id="question" class="qtext"></div>
+      <form id="form" class="choices"></form>
+      <div class="actions">
+        <button id="checkBtn">Check Answer</button>
+        <button id="nextBtn" class="secondary">Next</button>
+      </div>
+      <div id="result" class="result"></div>
+      <div id="explain" class="muted" style="margin-top:6px;"></div>
+    </div>
+  </div>
+  <script src="script.js?v=1"></script>
+</body>
+</html>
